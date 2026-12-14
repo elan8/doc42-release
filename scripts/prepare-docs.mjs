@@ -2,8 +2,8 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'nod
 import { resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('..', import.meta.url));
-export const release = '0.8.1';
-export const archivedReleases = ['0.8.0'];
+export const release = '0.8.3';
+export const archivedReleases = ['0.8.1', '0.8.0'];
 // The sidebar groups, in reading order. Every guide appears in exactly one group.
 export const groups = [
   { title: 'Start here', pages: [{ route: 'index', title: 'Overview' }, { route: 'installation', title: 'Installation' }, { route: 'authentication', title: 'Accounts and API tokens' }, { route: 'getting-started', title: 'Your first PDF' }] },

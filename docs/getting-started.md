@@ -1,12 +1,15 @@
-# Getting started with Doc42 0.8.1
+# Getting started
 
-Use the Doc42 0.8.1 executable for this guide. The document vocabulary is embedded.
+Use the Doc42 0.8.3 executable for this guide. The document vocabulary is embedded.
+Use the versioned guide for a published executable.
+Check your executable with `doc42 --version`.
 
 ## Build the included example
 
 Download and extract the package for your platform from the
-[release repository](https://github.com/elan8/doc42-release).
-Put the executable on your PATH. In a terminal opened in the extracted package directory:
+[release repository](https://github.com/elan8/doc42-release/releases).
+Put the executable
+on your PATH. In a terminal opened in the extracted package directory:
 
 ```sh
 doc42 list examples/first-document
@@ -24,6 +27,14 @@ embedded. No separate domain-library download is required. Models and PDFs stay
 local. Internet access is required to obtain and refresh a license. A verified
 cached license remains usable until expiry if the backend cannot be reached,
 at most 48 hours after issuance or sooner if access or the token expires.
+
+The archive also includes [six engineering document starters](../examples/document-suite/README.md).
+From the extracted directory, build them with the included shared Typst template:
+
+```sh
+doc42 check examples/document-suite --preview-tables
+doc42 build examples/document-suite --all --template examples/document-suite/templates/house --out out
+```
 
 ## Create your own document
 
@@ -49,7 +60,7 @@ package ProductDocs {
         }
         view requirements {
             @Section { title = "Requirements"; }
-            @Table { columns = "ID = id, Requirement = name, Description = text"; }
+            @Table { preset = TablePreset::requirements; }
             expose ProductDocs::ResponseTime;
         }
     }
@@ -59,7 +70,7 @@ package ProductDocs {
 From that project directory, check and build it:
 
 ```sh
-doc42 check .
+doc42 check . --preview-tables
 doc42 build . --doc ProductDocs::specification --out out
 ```
 
@@ -81,18 +92,32 @@ colours, headers and footers. Put logos in the template directory. See
 
 ## Project libraries and editor setup
 
-Doc42 embeds domain-library version 0.6.0. Use the same public vocabulary version
-in your editor. A compatible Spec42 editor release can provide it from its bundle.
+Doc42 embeds domain libraries 0.12.1. Use the same version in Spec42. If your
+extension bundles an earlier version, download `elan8-domain-libraries-0.12.1.kpar`
+from [domain libraries 0.12.1](https://github.com/elan8/sysml-domain-libraries/releases/tag/v0.12.1).
+In VS Code, add this workspace setting with the absolute path to the downloaded archive:
+
+```json
+{
+  "spec42.kparLibraryPaths": {
+    "domain": "/absolute/path/to/elan8-domain-libraries-0.12.1.kpar"
+  }
+}
+```
+
+The `domain` entry overrides Spec42's bundled copy. Spec42 0.65.0 supports
+this setting. Remove the entry once your editor bundles 0.12.1.
 Additional project libraries can be supplied with repeated `--library-path` options;
 the document vocabulary needs no option.
 
 When upgrading from 0.8.0, remove the old domain-library `--library-path` argument
 from scripts. Supplying a second copy of that vocabulary can make references ambiguous.
+For existing tables, follow the [table migration guide](authoring.md#migrate-to-typed-tables).
 
 Run `doc42 check . --json` for machine-readable diagnostics and
 `doc42 build . --all --out out` to build every document in a project. Use
 `--workspace-root` when a single-file input needs a wider prose-file boundary.
 
-Reusable document/view types, automatic evidence assessment, DOCX output and a
-watch workflow remain unsupported. Templates can be shared between projects;
-document sections are authored explicitly. See [Automation](automation.md) for CI.
+Reuse document section structures through a `view def` and page styles through a Typst
+template. See [Authoring](authoring.md) for typed columns and reusable sections and
+[Automation](automation.md) for CI.

@@ -1,7 +1,7 @@
 # Documentation publishing
 
-The VitePress site publishes Doc42 **0.8.1** from `docs/*.md`. The version switcher also
-serves the preserved **0.8.0** guide from `docs/0.8.0/`. Each guide names its applicable
+The VitePress site publishes Doc42 **0.8.3** from `docs/*.md`. The version switcher also
+serves the preserved **0.8.1** and **0.8.0** guides from their versioned directories. Each guide names its applicable
 release; older guides retain the instructions their binaries need. Versions are routed by
 [`@viteplus/versions`](https://viteplus.github.io/versions/): `npm run docs:prepare` generates
 the current guide into `site/src` and each archived one into `site/archive/v<version>`, and

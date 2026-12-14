@@ -53,7 +53,11 @@ package DroneDocs {
 
             view flightPerformance : GeneralView {
                 @Section { title = "Flight Performance"; }
-                @RequirementTable;
+                @Table;
+                @Column { source = ColumnSource::shortId; sort = SortDirection::ascending; }
+                @Column { source = ColumnSource::name; }
+                @Column { source = ColumnSource::text; }
+                @Column { source = ColumnSource::satisfiedBy; }
                 doc /* Requirements on endurance, altitude, wind tolerance, and the operating
                  * temperature envelope. */
                 expose SurveillanceDroneRequirements::EnduranceReq;
@@ -63,13 +67,21 @@ package DroneDocs {
             }
             view flightControl : GeneralView {
                 @Section { title = "Flight Control"; }
-                @RequirementTable;
+                @Table;
+                @Column { source = ColumnSource::shortId; sort = SortDirection::ascending; }
+                @Column { source = ColumnSource::name; }
+                @Column { source = ColumnSource::text; }
+                @Column { source = ColumnSource::satisfiedBy; }
                 doc /* Requirements on the flight modes the pilot can select. */
                 expose SurveillanceDroneRequirements::ControlModesReq;
             }
             view safetyAndCompliance : GeneralView {
                 @Section { title = "Safety and Compliance"; }
-                @RequirementTable;
+                @Table;
+                @Column { source = ColumnSource::shortId; sort = SortDirection::ascending; }
+                @Column { source = ColumnSource::name; }
+                @Column { source = ColumnSource::text; }
+                @Column { source = ColumnSource::satisfiedBy; }
                 doc /* Requirements on failsafe behaviour, geofencing, and Remote ID. The
                  * failsafe behaviour is allocated to
                  * {{SurveillanceDroneStructure::FlightController}}. */
@@ -79,7 +91,11 @@ package DroneDocs {
             }
             view communicationAndPayload : GeneralView {
                 @Section { title = "Communication and Payload"; }
-                @RequirementTable;
+                @Table;
+                @Column { source = ColumnSource::shortId; sort = SortDirection::ascending; }
+                @Column { source = ColumnSource::name; }
+                @Column { source = ColumnSource::text; }
+                @Column { source = ColumnSource::satisfiedBy; }
                 doc /* Requirements on video latency and on the pan and tilt range of the
                  * camera gimbal. */
                 expose SurveillanceDroneRequirements::VideoLatencyReq;

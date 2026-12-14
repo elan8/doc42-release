@@ -9,20 +9,19 @@ const { release, archivedReleases, pages } = generate();
 const output = page => readFileSync(resolve(root, page.includes('/') ? 'site/archive/v' + page : 'site/src/' + page), 'utf8');
 
 test('current installation and examples use the same release', () => {
-  assert.equal(release, '0.8.1');
-  assert.match(output('installation.md'), /doc42-0\.8\.1-windows-x64\.zip/);
+  assert.equal(release, '0.8.3');
+  assert.match(output('installation.md'), /doc42-0\.8\.3-windows-x64\.zip/);
   assert.match(output('getting-started.md'), /doc42 build examples\/first-document --out out/);
-  // The action installs the newest release (0.8.2 is Linux only); the documentation describes 0.8.1.
-  assert.match(readFileSync(resolve(root, 'action.yml'), 'utf8'), /default: "0\.8\.2"/);
+  assert.match(readFileSync(resolve(root, 'action.yml'), 'utf8'), /default: "0\.8\.3"/);
   assert.match(output('authentication.md'), /48 hours after issuance/);
 });
 
 test('current documentation has no retired channels or license setup', () => {
   for (const page of pages) {
     const content = output(page);
-    assert.match(content, /docRelease: '0\.8\.1'/);
+    assert.match(content, /docRelease: '0\.8\.3'/);
     assert.doesNotMatch(content, /Doc42 0\.[67]|v0\.[67]\.0|ELAN8_LICENSE|\/next\/|\/latest\/|\/0\.[67]\//);
-    assert.doesNotMatch(content, /unreleased preview|preview — unreleased|not published yet|once 0\.8\.1 is published/i);
+    assert.doesNotMatch(content, /unreleased preview|preview — unreleased|not published yet|once 0\.8\.3 is published/i);
   }
 });
 
@@ -46,8 +45,8 @@ test('public documentation excludes internal permission and administration refer
   }
 });
 
-test('0.8.0 retains its external-library instructions while 0.8.1 uses the embedded vocabulary', () => {
-  assert.deepEqual(archivedReleases, ['0.8.0']);
+test('0.8.0 retains its external-library instructions while 0.8.3 uses the embedded vocabulary', () => {
+  assert.deepEqual(archivedReleases, ['0.8.1', '0.8.0']);
   for (const page of pages) {
     // The version notice is a theme component; each archived page names its release in front matter.
     assert.match(output('0.8.0/' + page), /docRelease: '0\.8\.0'\nsource: docs\/[a-z-]+\.md\nref: v0\.8\.0\n/);
@@ -58,7 +57,7 @@ test('0.8.0 retains its external-library instructions while 0.8.1 uses the embed
     assert.doesNotMatch(output(page), /--library-path (?:\.libraries\/)?sysml-domain-libraries\/model/);
     assert.doesNotMatch(output(page), /git clone.*sysml-domain-libraries/);
   }
-  assert.match(output('index.md'), /0\.6\.0, embedded/);
+  assert.match(output('index.md'), /0\.12\.1, embedded/);
   assert.match(output('troubleshooting.md'), /remove the old document-library path/);
 });
 
@@ -72,9 +71,9 @@ test('addresses from before versioned routes forward to the matching versioned g
     assert.ok(redirects.has(page.replace(/.md$/, '.html')), page);
     assert.ok(existsSync(resolve(root, 'site/src', page)), `redirect target for ${page} exists`);
   }
-  const html = redirectPage('/doc42-release/v0.8.1/cli');
-  assert.ok(html.includes('http-equiv="refresh" content="0; url=/doc42-release/v0.8.1/cli"'));
-  assert.ok(html.includes('rel="canonical" href="/doc42-release/v0.8.1/cli"'));
+  const html = redirectPage('/doc42-release/v0.8.3/cli');
+  assert.ok(html.includes('http-equiv="refresh" content="0; url=/doc42-release/v0.8.3/cli"'));
+  assert.ok(html.includes('rel="canonical" href="/doc42-release/v0.8.3/cli"'));
 });
 
 test('every guide is in exactly one sidebar group with a title, and pages name their source', () => {
@@ -83,7 +82,7 @@ test('every guide is in exactly one sidebar group with a title, and pages name t
   assert.equal(new Set(routes).size, routes.length, 'no guide is listed twice');
   for (const page of pages) {
     const front = output(page).split('\n---\n')[0];
-    assert.match(front, /^---\ntitle: "[^"]+"\ndocRelease: '0\.8\.1'\nsource: docs\/[a-z-]+\.md\nref: v0\.8\.1$/, page);
+    assert.match(front, /^---\ntitle: "[^"]+"\ndocRelease: '0\.8\.3'\nsource: docs\/[a-z-]+\.md\nref: v0\.8\.3$/, page);
   }
 });
 
