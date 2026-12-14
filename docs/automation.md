@@ -2,9 +2,9 @@
 
 Run model/document validation before rendering:
 
-Doc42 0.8.1 embeds the document vocabulary. Remove its separate checkout and
+Doc42 0.8.3 embeds the document vocabulary. Remove its separate checkout and
 `--library-path` argument when upgrading from 0.8.0; retain paths for additional
-project libraries. Use the matching 0.8.1 action tag below.
+project libraries. Use the matching 0.8.3 action tag below.
 
 ```sh
 doc42 check model --json --cache-dir .cache/doc42
@@ -20,7 +20,7 @@ availability with Elan8 before configuring shared use.
 A GitHub Actions step:
 
 ```yaml
-- uses: elan8/doc42-release@v0.8.1
+- uses: elan8/doc42-release@v0.8.3
 - run: doc42 build model --out out
   env:
     ELAN8_TOKEN: ${{ secrets.ELAN8_TOKEN }}
@@ -47,7 +47,8 @@ note that links the documents.
 Create `out` before redirecting IR. Exit codes: 0 means success; 1 means validation
 errors (including a draft rendered despite errors); 2 means a command, selection,
 load, output or rendering failure. `check --json` returns source file count, documents,
-diagnostics, error count and warning count. Locations use zero-based line/column in JSON
+diagnostics, error count and warning count. Add `--preview-tables` for selected tables with
+column counts, row identities, and up to five sample rows. Locations use zero-based line/column in JSON
 and one-based positions in text output. Doc42 diagnostics have stable `doc42-*` codes;
 Spec42 model diagnostics retain their upstream identity.
 

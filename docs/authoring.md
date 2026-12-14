@@ -20,20 +20,19 @@ package ProductDocs {
             doc /* Define the system boundary and baseline here. */
             @Prose { file = "prose/purpose.md"; }
         }
-        view requirements : GeneralView {
+        view requirements {
             @Section { title = "Requirements"; }
-            @RequirementTable;
+            @Table { preset = TablePreset::requirements; }
             expose Product::ResponseRequirement;
         }
     }
 }
 ```
 
-`Product::ResponseRequirement` must exist in your model. A document is an untyped
-view usage annotated `@Document`; its nested views become sections in authored order.
-Nested views add heading levels. `@Section` supplies a heading; without it the view's
-declared name is used. Reusable workspace-defined document/view types are currently
-unsupported and produce diagnostics.
+`Product::ResponseRequirement` must exist in your model. Annotate a view usage with
+`@Document`. Its nested views become sections in authored order. Use `@Section` for a
+specific heading. Otherwise Doc42 uses the view's name. You can also type a document
+view by a reusable document definition.
 
 `@Document` fields: required string `title`; optional strings `subtitle`, `organization`,
 `number`, `revision`, `status`, `template`. The organization that issues the document is
@@ -82,59 +81,72 @@ reached through a feature chain inside an expression, and units written as an ex
 
 ## Tables
 
-`@Table` presents the elements a section exposes, one row for each element:
+Use one `@Table` per view. The view's `expose` and `filter` statements select rows. A
+nested view that only renders a table can sit inside a section without adding a heading.
+Set `@Section` if it should have a heading.
+
+`TablePreset::requirements` shows ID, name and text. `TablePreset::verificationMatrix`
+shows ID, name and verifying cases. Both presets sort by ID. To choose the columns
+yourself, declare them on the table view in the order you want.
 
 ```sysml
-view verificationMatrix {
-    @Section { title = "Verification matrix"; }
-    @Table {
-        columns = "ID = id, Requirement = name, Satisfied by = satisfied-by, Verified by = verified-by";
-        kind = "requirement";
-        sort = "id";
+view equipment {
+    @Table { caption = "Equipment mass"; }
+    @Column { source = ColumnSource::name; }
+    @Column {
+        title = "Mass, dry";
+        modelFeature = Product::Equipment::mass;
+        sort = SortDirection::descending;
     }
-    expose Product::specification::*;
+    expose Product::installedEquipment::*;
 }
 ```
 
-The rows are what Spec42 evaluates the section's `expose` and `filter` statements to;
-`expose Package::*` exposes the members of a package or of a requirement group. `kind` keeps
-only elements of one kind (`"requirement"`, `"part"`, `"connection"`, `"part def"`, ...).
-Rows are in the order the elements are written in the model, or ordered by the column `sort`
-names. `caption` adds a caption. `verdicts` names a JSON file, relative to the annotation and
-inside the workspace, when a column reads a run's verdict. A section can have several `@Table`
-annotations.
+A column has one value source. A title overrides its default heading. At most one
+column sets `sort` to `SortDirection::ascending` or `SortDirection::descending`. Empty
+cells sort last, and equal values keep their authored row order.
 
-`columns` lists the columns, separated by commas, each as `Title = content` or as the content
-alone:
-
-| Content | Shows |
+| Field | What the column shows |
 | --- | --- |
-| `id`, `name`, `qualified-name`, `kind` | The identifier (short name), name, qualified name or kind of the element |
-| `text` | The element's documentation |
-| `type`, `owner` | The definitions that type the element; the element that owns it |
-| `satisfied-by`, `verified-by` | For a requirement: the elements that satisfy it; the verification cases whose objective verifies it |
-| `verifies` | For a verification case: the requirements its objective verifies |
-| `derived-from`, `derives` | For a requirement: the requirements it was derived from; those derived from it |
-| `original`, `derived` | For a derivation connection: its original requirement; its derived requirements |
-| `.feature`, `.a.b` | The value of a feature of the element, as in `{{= ...}}` |
-| `@Metadata.feature` | A value of a metadata annotation of the element, e.g. `@Rationale.text` |
-| `relation / content` | The content for each element a relation column names, each distinct line once: `verified-by / @VerificationMethod.kind` lists the methods of the cases that verify a requirement, `derived-from / id` the identifiers of its parents. One step only. |
-| `verdict`, `verdict-time`, `verdict-state`, `verdict-charge`, `verdict-detail` | The record in the table's `verdicts` file whose `case_name` is the element's qualified name. The file is the JSON list a run wrote. A missing file, a case with no record, or a record Doc42 cannot read is not a pass: the cell says `not run`. |
+| `source = ColumnSource::shortId` | Short identifier. Use `name`, `qualifiedName`, `elementKind`, `text`, `types` or `owner` for other built-in values. |
+| `source = ColumnSource::satisfiedBy` | Satisfying elements. Other relationship sources include `verifiedBy`, `verifies`, `derivedFrom`, `derives`, `original` and `derivedRequirements`. |
+| `modelFeature = Product::Equipment::mass` | The row's effective value of that declared feature, including a redefinition. |
+| `metadataFeature = Product::Procurement::supplier` | The selected feature of a metadata annotation on the row. |
+| `through = ColumnRelation::verifiedBy` | Show the selected value source for each related verification case. Name or verdict columns can use this field. |
+| `source = ColumnSource::verdict` | Recorded verdict. Other record fields are `verdictTime`, `verdictState`, `verdictCharge` and `verdictDetail`. |
+| `source = ColumnSource::verdictSampling` | Run42 sample count, time span, largest gap, and sampling source. Older verdicts without sampling leave the cell empty. |
 
-An element without the feature or the annotation has an empty cell. A feature whose value
-Spec42 does not fold to a constant leaves the cell empty and produces a warning. A column of
-numbers is right-aligned. Unknown column content, an unknown kind and a `sort` that names no
-column are errors.
+For a verdict column, set `verdicts` on `@Table` to the run's JSON file relative to
+the annotation. Missing records read as `not run`. A requirement with no verifying
+case has an empty related verdict cell. A row can lack an applicable field. Doc42
+warns when a column applies to none of a non-empty table's rows.
 
-A traceability table is a table of derivation connections:
+Run `doc42 check model --preview-tables` to see the selected rows, column counts,
+sort order and sample values before producing the PDF. Add `--json` for structured output.
+
+## Reusing a document structure
+
+Publish a `view def` with the section titles and table configuration your projects
+share. Type the document view by that definition and redefine each section usage to
+supply project prose or select rows.
 
 ```sysml
-@Table {
-    columns = "Customer requirement = original, System requirements = derived, Why complete = @Rationale.text";
-    kind = "connection";
+view def StandardRequirementsDocument {
+    view requirements {
+        @Section { title = "System requirements"; }
+        @Table { preset = TablePreset::requirements; }
+    }
 }
-expose Product::Traceability::*;
+
+view srs : StandardRequirementsDocument {
+    @Document { title = "System requirements"; }
+    view :>> requirements { expose Product::SystemRequirements::*; }
+}
 ```
+
+The document type supplies the section order. A project can supply its own
+`@Section` or `@Table` on a redefined view to replace that group's presentation
+metadata. Use a Typst template for the shared page style.
 
 ## Figures and Markdown tables
 
@@ -148,14 +160,6 @@ generated outside Doc42, such as a bill of materials, or for a small hand-writte
 A column marked right-aligned (`---:`) is set as a column of numbers. Short columns take the width
 of their content; columns of running text share the remaining width in proportion to their
 longest cell.
-
-A `GeneralView` with `@RequirementTable` selects requirements through `expose` and
-Spec42's view semantics. Table columns are identifier, name, documentation and
-satisfying elements. Rows sort by controlled identifier. Non-requirements in the selection
-produce warnings. A resolved feature chain is published as the full Spec42-authored
-chain, rather than its terminal declaration. A `satisfy` that names its requirement through
-the owning specification (`satisfy spec.requirement by element`) counts for that nested
-requirement. Satisfaction is a design claim, not a test result.
 
 A section typed by a supported standard diagram view, such as `InterconnectionView`,
 uses Spec42's diagram projection and native schema-5 product. An incomplete projection
@@ -190,6 +194,69 @@ with the model baseline when reviewing generated content. Prose statements are a
 content; a prose-only requirement is not an automatically evaluated acceptance predicate.
 
 Document metadata is embedded through Spec42's public domain-library bundle. Import
-`Elan8::Documents::*` in document packages. Use domain-library version 0.6.0 in your editor;
+`Elan8::Documents::*` in document packages and follow the [editor setup](getting-started.md#project-libraries-and-editor-setup).
 `--library-path` adds project-specific libraries. The former `Doc42::*` import and
 `doc42 library export` command are replaced by this shared public vocabulary.
+
+## Migrate to typed tables
+
+Use a Doc42 build that embeds domain libraries 0.12.1 and match it in
+[Spec42](getting-started.md#project-libraries-and-editor-setup). Keep
+`private import Elan8::Documents::*;` in the package that defines your document.
+
+### Requirements tables
+
+Replace `@RequirementTable;` with the following annotation on the same view.
+Keep its `expose` statements. The preset sorts by ID and shows ID, name and text.
+
+```sysml
+@Table { preset = TablePreset::requirements; }
+```
+
+To retain the older satisfaction column, use these explicit columns in place of
+the preset:
+
+```sysml
+@Table;
+@Column { title = "ID"; source = ColumnSource::shortId; sort = SortDirection::ascending; }
+@Column { title = "Name"; source = ColumnSource::name; }
+@Column { title = "Text"; source = ColumnSource::text; }
+@Column { title = "Satisfied by"; source = ColumnSource::satisfiedBy; }
+```
+
+### Custom tables
+
+Move each entry from the `columns` string into its own `@Column` annotation.
+Column order follows annotation order. Keep `caption` and `verdicts` on `@Table`.
+Move the sort direction to the column used for sorting. Replace `kind` with a
+narrower `expose` or a SysML `filter` on the view.
+
+Before:
+
+```sysml
+@Table { columns = "Requirement = id, Verified by = verified-by"; }
+```
+
+After:
+
+```sysml
+@Table;
+@Column { title = "Requirement"; source = ColumnSource::shortId; }
+@Column { title = "Verified by"; source = ColumnSource::verifiedBy; }
+```
+
+Replace `.mass` with a reference to the feature declaration, for example
+`modelFeature = Product::Equipment::mass;`. For a related metadata value such as
+`verified-by / @VerificationMethod.kind`, put both assignments on the column:
+
+```sysml
+@Column {
+    title = "Verification method";
+    through = ColumnRelation::verifiedBy;
+    metadataFeature = Product::VerificationMethod::kind;
+}
+```
+
+See [Tables](#tables) for the available sources. Run
+`doc42 check . --preview-tables` and compare the selected rows, column values and
+sort order before regenerating your PDFs.

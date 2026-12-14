@@ -31,13 +31,15 @@ are not a production workaround.
 
 ## Elan8::Documents cannot be resolved
 
-Run `doc42 --version` and make sure the executable is 0.8.1. Its document vocabulary
-is embedded; no separate library download or path is needed. Version 0.8.0 still
-needs the external vocabulary described in its own guide.
+Run `doc42 --version` and use the guide for that executable. Doc42 0.8.1 and later
+embed the document vocabulary. Version 0.8.0 needs the external vocabulary
+described in its own guide.
 
 If names are ambiguous after upgrading, remove the old document-library path so the
 vocabulary is loaded once. Keep paths for additional project libraries, and use
-domain-library 0.6.0 in your editor.
+the matching vocabulary from the [editor setup](getting-started.md#project-libraries-and-editor-setup).
+For `@RequirementTable` or `columns` errors on the new vocabulary, see
+[Migrating tables](authoring.md#migrate-to-typed-tables).
 
 ## No documents found
 

@@ -5,19 +5,19 @@ design descriptions, from a SysML v2 repository. What a document contains and
 how it is structured is defined in SysML v2; tables and diagrams are projected
 from the model, so the document cannot drift from it. The output is PDF.
 
-This repository publishes Doc42: the `doc42` command-line tool for Linux and
-Windows, and a GitHub Action that installs it. Doc42 is closed-source software by
+This repository publishes Doc42: the `doc42` command-line tool for Linux, Windows and
+macOS, and a GitHub Action that installs it. Doc42 is closed-source software by
 [Elan8](https://elan8.com).
 
-The documentation describes **Doc42 0.8.2**. See the [overview](docs/index.md).
+The documentation describes **Doc42 0.8.3**. See the [overview](docs/index.md).
 The public document vocabulary is embedded: no separate domain-library checkout is needed.
 When upgrading from 0.8.0, remove its vocabulary checkout and `--library-path` argument;
 keep paths for additional project libraries. The [0.8.0 guide](docs/0.8.0/index.md)
 remains available for older installations.
 The [documentation](docs/README.md) covers [getting started](docs/getting-started.md),
 [authoring documents](docs/authoring.md), [templates](docs/templates.md) and
-[automation](docs/automation.md). The [samples](examples) include four documents for a
-small product, a requirements specification with diagrams, and a
+[automation](docs/automation.md). The [samples](examples) include six starter documents for the
+Temperature Monitor, a requirements specification with diagrams, and a
 [house template](examples/house-template) to start your own from.
 
 ## Install
@@ -30,6 +30,7 @@ and unpack it:
 | --- | --- | --- |
 | Linux x64 | `doc42-<version>-linux-x64.tar.gz` | glibc 2.35 or later (Ubuntu 22.04, Debian 12 and newer) |
 | Windows x64 | `doc42-<version>-windows-x64.zip` | 64-bit Windows |
+| macOS | `doc42-<version>-macos-arm64.tar.gz` or `doc42-<version>-macos-x64.tar.gz` | Apple Silicon or Intel |
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS.txt
@@ -38,7 +39,7 @@ tar -xzf doc42-<version>-linux-x64.tar.gz
 ```
 
 On Windows, check the archive with `Get-FileHash doc42-<version>-windows-x64.zip`
-against `SHA256SUMS.txt`, then extract it. macOS builds are not published yet.
+against `SHA256SUMS.txt`, then extract it. See [installation](docs/installation.md) for macOS.
 
 ## Use in GitHub Actions
 
@@ -49,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: elan8/doc42-release@v0.8.2
+      - uses: elan8/doc42-release@v0.8.3
 
       - run: doc42 check model
 
@@ -70,7 +71,7 @@ run a single command in the same step, pass it as `args` and set `ELAN8_TOKEN`
 on that step:
 
 ```yaml
-- uses: elan8/doc42-release@v0.8.2
+- uses: elan8/doc42-release@v0.8.3
   with:
     args: build model --doc ProductDocs::srs --out out
   env:
@@ -79,7 +80,7 @@ on that step:
 
 | Input | Default | Meaning |
 | --- | --- | --- |
-| `version` | `0.8.2` | Doc42 version to install |
+| `version` | `0.8.3` | Doc42 version to install |
 | `args` | empty | Arguments for one `doc42` run; empty installs only |
 | `working-directory` | `.` | Directory to run `doc42` in |
 

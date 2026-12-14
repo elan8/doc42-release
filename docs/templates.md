@@ -4,13 +4,14 @@
 | --- | --- | --- |
 | `crs` | `MonitorDocs::crs` | Stakeholder scope, customer needs, assumptions and open decisions |
 | `srs` | `MonitorDocs::srs` | System boundary, system requirements, traceability rationale and planned verification |
-| `sds` | — | System design: architecture, decomposition, interfaces, allocation and design rationale |
+| `sds` | `MonitorDocs::sds` | System design: architecture, component responsibilities and design rationale |
+| `elan8-standard` | `MonitorDocs::icd` | Interface ownership, cable pin map, protocol, message sequence and integration checks |
 | `test` | `MonitorDocs::test` | Objective, test configuration, procedure, acceptance criteria and required records |
 | `verification-report` | `MonitorDocs::verificationReport` | Evidence baseline, execution status, deviations, assessment, coverage and release conclusion |
 | `elan8-standard` | `DroneDocs::droneSrs` | General engineering publication with requirement tables and diagrams |
 
 Run `doc42 build examples/document-suite --doc MonitorDocs::crs --out out` and
-substitute the view from the table; see [Getting started](getting-started.md) for the library path. `doc42 build ... --template srs` changes only layout;
+substitute the view from the table. `doc42 build ... --template srs` changes only layout;
 it does not select system requirements or insert sections. Classification comes from
 the authored document view, never an identifier prefix.
 
@@ -83,17 +84,48 @@ the layout from `main.typ`; a house template can read it from the document inste
 from `meta.subtitle`.
 
 A template is layout. Keep content and model semantics out of it: a table or a value belongs in
-the document view, where it is checked against the model.
+the document view, where it is checked against the model. The [starter suite](../examples/document-suite/README.md)
+demonstrates one house template applied to all six document types. Its view definitions
+provide the different section structures.
 
-The examples intentionally contain no fabricated pass result. Test and report documents
-currently publish editorial procedure and assessment prose. They do not query case
-objectives, ingest evidence, calculate verdicts or generate coverage matrices.
+## Standards used as content references
+
+| Starter | Content emphasised in the starter | Reference |
+| --- | --- | --- |
+| Customer requirements | Stakeholder roles, operating scenarios, priorities, assumptions and customer acceptance | [ISO/IEC/IEEE 29148](https://www.iso.org/standard/72089.html) |
+| System requirements | System boundary and modes, measurable requirements, interfaces, derivation and planned verification | [ISO/IEC/IEEE 29148](https://www.iso.org/standard/72089.html), [ECSS technical requirements specification](https://ecss.nl/standard/ecss-e-st-10-06c-technical-requirements-specification/) |
+| System design description | Architecture, responsibilities, design choice, interface reference and timing budget | [ISO/IEC/IEEE 42010](https://www.iso.org/standard/74393.html), [ECSS design definition and justification, Annexes G and K](https://ecss.nl/standard/ecss-e-st-10c-rev-1-system-engineering-general-requirements-15-february-2017/) |
+| Test specification | Configuration, equipment, prerequisites, procedure, measurements and acceptance rule | [ECSS testing, Annex B](https://ecss.nl/standard/ecss-e-st-10-03c-rev-1-testing-31-may-2022/), [ISO/IEC/IEEE 29119-3 for software test documentation](https://www.iso.org/standard/79429.html) |
+| Verification report | Verification method, evidence baseline, verdict by requirement, deviations and closeout | [ECSS verification, Annexes C and F](https://ecss.nl/wp-content/uploads/2018/02/ECSS-E-ST-10-02C-Rev.1%281February2018%29.pdf#page=48) |
+
+These are content references for the example structures. A project can tailor the
+sections and evidence fields to its contract and applicable standards.
+
+### What to control in an ICD
+
+Give each interface a stable ID and identify its two ends, owners, applicable
+configurations, revision, and change authority. For each end, specify the
+compatibility limits that the other party needs. Cover mechanical, thermal,
+fluid or optical boundaries where they apply. Reference controlled drawings,
+schemas and other discipline-specific detail by identifier and revision. [ECSS interface management, Annex B](https://ecss.nl/standard/ecss-e-st-10-24c-rev-1-interface-management-15-november-2024/)
+
+For an electrical link, show connectors, contacts, wire or pair identifiers,
+direction, signal class, ratings, return paths and shield bonds. Include cable
+construction, length, impedance or routing limits where they affect the other
+end. For communications, define framing, message fields, units and encoding,
+then show the expected exchanges at startup, in normal operation and when data
+is missing or invalid. Connect the controlled limits to integration checks and
+acceptance criteria. [ECSS interface data list, Annex E](https://ecss.nl/wp-content/uploads/2024/12/ECSS-E-ST-10-24C-Rev.1%2815November2024%29.pdf#page=57)
+
+The test starter contains an authored procedure. The verification report displays the
+planned case and looks for its recorded verdict in the supplied run data. The example
+has no run record, so the case appears as `not run`. The table displays recorded outcomes.
+Acceptance decisions remain with the reviewer.
 Verification checks system requirements; customer validation requires separate evidence
 against stakeholder needs. Missing evidence must remain visible in both document status
 and conclusions.
 
-The samples are starting points for project-specific review, not a claim of compliance
-with a document standard. [`examples/house-template`](../examples/house-template) is a
-small house template made from `elan8-standard`, and the
-[robot vacuum cleaner showcase](https://github.com/elan8/sysml-robot-vacuum-cleaner/tree/main/model/80_documents/template)
-has a complete one with its own fonts and logo.
+These samples adopt the predecessor project's separation of customer needs, system
+requirements, planned tests and executed evidence while retaining Doc42's Spec42 facade
+and document IR architecture. They are starting points for project-specific review,
+not a claim of compliance with a document standard.

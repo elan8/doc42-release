@@ -1,12 +1,12 @@
 # Generate your first engineering PDF
 
-Generate engineering PDFs from SysML v2 document views with **Doc42 0.8.1**. The standard
+Generate engineering PDFs from SysML v2 document views with **Doc42 0.8.3**. The standard
 library and public document vocabulary are embedded, so no separate domain-library checkout is
 needed. Choose the documentation version that matches your installation.
 
 ## Get started
 
-1. [Install Doc42](installation.md) for Windows or Linux.
+1. [Install Doc42](installation.md) for Windows, Linux or macOS.
 2. [Create an API token and sign in](authentication.md) so Doc42 can obtain a license.
 3. [Build your first PDF](getting-started.md) from the included example.
 
@@ -27,12 +27,12 @@ If something goes wrong, start with [troubleshooting](troubleshooting.md).
 
 | Component | Baseline |
 | --- | --- |
-| Doc42 | 0.8.1 |
-| Spec42 engine | 0.60.2, embedded; a separate Spec42 installation is not required |
+| Doc42 | 0.8.3 |
+| Spec42 engine | 0.65.0 catalog revision, embedded; a separate Spec42 installation is not required |
 | SysML standard library | 2026-04, embedded |
-| Domain libraries | 0.6.0, embedded |
+| Domain libraries | 0.12.1, embedded |
 | Authentication | API token (`ELAN8_TOKEN` or `doc42 login`) |
-| Platforms | Windows x64 and Linux x64 (glibc 2.35 or later) |
+| Platforms | Windows x64, Linux x64 (glibc 2.35 or later), and macOS arm64 or x64 |
 
 The compiler and fonts are included. Models and documents are processed locally.
 Internet access is required to obtain and refresh licenses for PDF generation.
@@ -44,4 +44,5 @@ and automatic verification verdicts are not supported.
 
 Remove the document-vocabulary checkout and its `--library-path` argument from scripts.
 Keep paths for additional project libraries. Loading a second copy of the embedded
-vocabulary can make references ambiguous. Use domain-library 0.6.0 in your editor.
+vocabulary can make references ambiguous. Use domain-library 0.12.1 in your editor.
+For existing table annotations, follow the [typed table migration](authoring.md#migrate-to-typed-tables).
