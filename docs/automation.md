@@ -2,9 +2,9 @@
 
 Run model/document validation before rendering:
 
-Doc42 0.8.3 embeds the document vocabulary. Remove its separate checkout and
+Doc42 0.8.4 embeds the document vocabulary. Remove its separate checkout and
 `--library-path` argument when upgrading from 0.8.0; retain paths for additional
-project libraries. Use the matching 0.8.3 action tag below.
+project libraries. Use the matching 0.8.4 action tag below.
 
 ```sh
 doc42 check model --json --cache-dir .cache/doc42
@@ -20,7 +20,7 @@ availability with Elan8 before configuring shared use.
 A GitHub Actions step:
 
 ```yaml
-- uses: elan8/doc42-release@v0.8.3
+- uses: elan8/doc42-release@v0.8.4
 - run: doc42 build model --out out
   env:
     ELAN8_TOKEN: ${{ secrets.ELAN8_TOKEN }}

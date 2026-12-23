@@ -1,6 +1,6 @@
 # Getting started
 
-Use the Doc42 0.8.3 executable for this guide. The document vocabulary is embedded.
+Use the Doc42 0.8.4 executable for this guide. The document vocabulary is embedded.
 Use the versioned guide for a published executable.
 Check your executable with `doc42 --version`.
 
@@ -12,15 +12,17 @@ Put the executable
 on your PATH. In a terminal opened in the extracted package directory:
 
 ```sh
-doc42 list examples/first-document
-doc42 check examples/first-document
+doc42 check examples/document-suite --preview-tables
 doc42 login
-doc42 build examples/first-document --out out
+doc42 build examples/document-suite --doc MonitorDocs::icd --out out
 ```
 
 Paste your API token at the hidden login prompt. Building requires active Doc42
-access. Open `out/FIRST-001.pdf`. `list` and `check` need no account. In CI, set
-`ELAN8_TOKEN` from a secret store instead of interactive login.
+access. Open `out/MON-ICD-001.pdf`: an interface control document for a small
+temperature monitor. Its tables, port diagram and requirement references are all
+queried from the SysML model, so changing the model changes the document.
+`check` and `list` need no account. In CI, set `ELAN8_TOKEN` from a secret store
+instead of interactive login.
 
 The compiler, fonts, SysML standard library and public document vocabulary are
 embedded. No separate domain-library download is required. Models and PDFs stay
@@ -28,13 +30,15 @@ local. Internet access is required to obtain and refresh a license. A verified
 cached license remains usable until expiry if the backend cannot be reached,
 at most 48 hours after issuance or sooner if access or the token expires.
 
-The archive also includes [six engineering document starters](../examples/document-suite/README.md).
-From the extracted directory, build them with the included shared Typst template:
+The same model produces six engineering documents. Build them all with the included
+shared Typst template ([details](../examples/document-suite/README.md)):
 
 ```sh
-doc42 check examples/document-suite --preview-tables
 doc42 build examples/document-suite --all --template examples/document-suite/templates/house --out out
 ```
+
+The smallest possible document is `examples/first-document`: a cover, a contents page
+and two sentences. Use it as a bare starting point; the next section builds your own.
 
 ## Create your own document
 

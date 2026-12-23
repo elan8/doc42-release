@@ -106,16 +106,21 @@ package MonitorDocs {
                 @Diagram { depth = 0; }
                 expose Monitor::TemperatureMonitor::probe;
                 expose Monitor::TemperatureMonitor::display;
-                expose Monitor::TemperatureMonitor::measurementLink;
-                expose Monitor::TemperatureMonitor::probePowerLink;
+                expose Monitor::TemperatureMonitor::dataLink;
+                expose Monitor::TemperatureMonitor::powerLink;
             }
-            view probeStructure : InterconnectionView {
-                @Section { title = "Probe measurement and diagnostic path"; }
+            view probeSensing : InterconnectionView {
+                @Section { title = "Probe sensing path"; }
                 @Diagram { depth = 0; }
                 expose Monitor::Probe::tip;
                 expose Monitor::Probe::frontEnd;
+                expose Monitor::Probe::circuit;
+            }
+            view probeReporting : InterconnectionView {
+                @Section { title = "Probe conversion and reporting path"; }
+                @Diagram { depth = 0; }
+                expose Monitor::Probe::frontEnd;
                 expose Monitor::Probe::controller;
-                expose Monitor::Probe::elementCircuit;
                 expose Monitor::Probe::sampledValue;
             }
             view probeResponsibilities {
@@ -176,16 +181,16 @@ package MonitorDocs {
                 @Column { title = "Interface ID"; source = ColumnSource::shortId; }
                 @Column { title = "Connection"; source = ColumnSource::name; }
                 @Column { title = "Exchange"; source = ColumnSource::text; }
-                expose Monitor::TemperatureMonitor::measurementLink;
-                expose Monitor::TemperatureMonitor::probePowerLink;
+                expose Monitor::TemperatureMonitor::dataLink;
+                expose Monitor::TemperatureMonitor::powerLink;
             }
             view cableEndpoints : InterconnectionView {
                 @Section { title = "Probe power and data ports"; }
                 @Diagram { depth = 0; }
                 expose Monitor::TemperatureMonitor::probe;
                 expose Monitor::TemperatureMonitor::display;
-                expose Monitor::TemperatureMonitor::measurementLink;
-                expose Monitor::TemperatureMonitor::probePowerLink;
+                expose Monitor::TemperatureMonitor::dataLink;
+                expose Monitor::TemperatureMonitor::powerLink;
             }
         }
         view :>> physical {

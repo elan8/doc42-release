@@ -16,7 +16,7 @@ package Monitor {
         part tip : ProbeInternals::SensingTip {
             doc /* Couples the monitored medium to a resistive element. Self-heating affects accuracy and thermal lag affects response time. */
         }
-        part frontEnd : ProbeInternals::MeasurementElectronics {
+        part frontEnd : ProbeInternals::FrontEnd {
             doc /* Excites the element, digitises the response, and classifies an open or shorted element. */
         }
         part controller : ProbeInternals::Controller {
@@ -29,7 +29,7 @@ package Monitor {
             doc /* Conditions the incoming supply and powers the front end, controller, and transceiver. */
         }
 
-        connection elementCircuit connect frontEnd.element to tip.excitation;
+        connection circuit connect frontEnd.element to tip.excitation;
         connection sampledValue connect frontEnd.conversion to controller.sample;
         connection protocolChannel connect controller.protocol to transceiver.logic;
         bind measurement = transceiver.cable;
@@ -53,14 +53,14 @@ package Monitor {
                  * limit and display distinct alarm and sensor-fault indications. */
         }
         part cable : MeasurementInterface::MeasurementCable;
-        connection <'IF-001'> measurementLink connect probe.measurement to display.measurement {
+        connection <'IF-001'> dataLink connect probe.measurement to display.measurement {
             doc /* Carries display requests and probe responses over CAB-001. */
         }
-        connection <'IF-002'> probePowerLink connect display.probeFeed to probe.dcInput {
+        connection <'IF-002'> powerLink connect display.probeFeed to probe.dcInput {
             doc /* Delivers DC supply and return to the probe over CAB-001 conductors W4 and W5. */
         }
-        allocate measurementLink to cable;
-        allocate probePowerLink to cable;
+        allocate dataLink to cable;
+        allocate powerLink to cable;
     }
     part monitor : TemperatureMonitor;
 
