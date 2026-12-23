@@ -31,7 +31,7 @@ package ProbeInternals {
         port excitation : ~ElementInterface;
     }
 
-    part def MeasurementElectronics {
+    part def FrontEnd {
         port element : ElementInterface;
         port conversion : SampleOutput;
         port power : ~RailOutput;
