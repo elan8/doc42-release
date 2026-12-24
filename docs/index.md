@@ -1,6 +1,6 @@
 # Generate your first engineering PDF
 
-Generate engineering PDFs from SysML v2 document views with **Doc42 0.8.4**. The standard
+Generate engineering PDFs from SysML v2 document views with **Doc42 0.8.5**. The standard
 library and public document vocabulary are embedded, so no separate domain-library checkout is
 needed. Choose the documentation version that matches your installation.
 
@@ -27,7 +27,7 @@ If something goes wrong, start with [troubleshooting](troubleshooting.md).
 
 | Component | Baseline |
 | --- | --- |
-| Doc42 | 0.8.4 |
+| Doc42 | 0.8.5 |
 | Spec42 engine | 0.65.0 catalog revision, embedded; a separate Spec42 installation is not required |
 | SysML standard library | 2026-04, embedded |
 | Domain libraries | 0.12.1, embedded |
