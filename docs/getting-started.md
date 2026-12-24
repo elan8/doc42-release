@@ -1,6 +1,6 @@
 # Getting started
 
-Use the Doc42 0.8.4 executable for this guide. The document vocabulary is embedded.
+Use the Doc42 0.8.5 executable for this guide. The document vocabulary is embedded.
 Use the versioned guide for a published executable.
 Check your executable with `doc42 --version`.
 
